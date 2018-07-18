@@ -280,7 +280,7 @@
 				DEVELOPMENT_TEAM = A3RWZMX5HE;
 				INFOPLIST_FILE = Bingger/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = com.parthenonstudios.Bingger;
+				PRODUCT_BUNDLE_IDENTIFIER = me.gchriswill.Bingger;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_SWIFT3_OBJC_INFERENCE = Off;
@@ -297,7 +297,7 @@
 				DEVELOPMENT_TEAM = A3RWZMX5HE;
 				INFOPLIST_FILE = Bingger/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = com.parthenonstudios.Bingger;
+				PRODUCT_BUNDLE_IDENTIFIER = me.gchriswill.Bingger;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_SWIFT3_OBJC_INFERENCE = Off;

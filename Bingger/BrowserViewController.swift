@@ -47,6 +47,9 @@ class BrowserViewController: NSViewController, WKNavigationDelegate {
     override func viewDidLoad() {
         super.viewDidLoad()
         
+        self.view.frame.size.width = 1280.0
+        self.view.frame.size.height = 768.0
+        
         if let wordsFilePath = Bundle.main.path(forResource: "words", ofType: "txt"), wordLines.isEmpty {
             do {
                 wordLines = try String(contentsOfFile: wordsFilePath).components(separatedBy: .newlines)
@@ -64,13 +67,18 @@ class BrowserViewController: NSViewController, WKNavigationDelegate {
         self.binggerWindowController.counterItem.stringValue = "Cycle: \(self.timerIndex)"
         self.binggerWindowController.modeItem.stringValue = "\(self.mode.rawValue)"
         
+        //browserView.configuration
+    }
+    
+    override func viewDidAppear() {
+        super.viewDidAppear()
+        
         let bingUrl = URL(string: "http://www.bing.com/")!
         let bingReq = URLRequest(url:bingUrl)
         
         browserView.allowsBackForwardNavigationGestures = true
         browserView.customUserAgent = macUserAgent
         browserView.load(bingReq)
-        //browserView.configuration
     }
 
     override var representedObject: Any? {
