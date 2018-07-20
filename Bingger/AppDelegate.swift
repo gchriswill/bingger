@@ -27,5 +27,11 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         }
         return true
     }
+    
+    @IBAction func openWindowMenuAction(_ sender: NSMenuItem) {
+        if !(NSApplication.shared.windows.first?.isVisible ?? true) {
+            NSApplication.shared.windows.first?.makeKeyAndOrderFront(self)
+        }
+    }
 }
 
