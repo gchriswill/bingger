@@ -2,6 +2,6 @@
 <Workspace
    version = "1.0">
    <FileRef
-      location = "self:Bingger.xcodeproj">
+      location = "self:/Users/gchriswill/Developer/Battle Ground/Projects/My Projects/Bingger/Bingger.xcodeproj">
    </FileRef>
 </Workspace>

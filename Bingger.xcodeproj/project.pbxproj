@@ -13,21 +13,38 @@
 		D970D4211F246491008D95E3 /* BrowserViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D970D4201F246491008D95E3 /* BrowserViewController.swift */; };
 		D970D4231F246491008D95E3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D970D4221F246491008D95E3 /* Assets.xcassets */; };
 		D970D4261F246491008D95E3 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = D970D4241F246491008D95E3 /* Main.storyboard */; };
+		D9FC35C6210E68B500E1D704 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9FC35C5210E68B500E1D704 /* AppDelegate.swift */; };
+		D9FC35C8210E68B500E1D704 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9FC35C7210E68B500E1D704 /* ViewController.swift */; };
+		D9FC35CB210E68B500E1D704 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = D9FC35C9210E68B500E1D704 /* Main.storyboard */; };
+		D9FC35D0210E68B600E1D704 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = D9FC35CE210E68B600E1D704 /* LaunchScreen.storyboard */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		D92A78D120FAA75D00E0FA6F /* words.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = words.txt; sourceTree = "<group>"; };
 		D9573A7F1F2584DA00D1356C /* BinggerWindowController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BinggerWindowController.swift; sourceTree = "<group>"; };
-		D970D41B1F246491008D95E3 /* Bingger.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Bingger.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D970D41B1F246491008D95E3 /* Bingger Desktop.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Bingger Desktop.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		D970D41E1F246491008D95E3 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		D970D4201F246491008D95E3 /* BrowserViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowserViewController.swift; sourceTree = "<group>"; };
 		D970D4221F246491008D95E3 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		D970D4251F246491008D95E3 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		D970D4271F246491008D95E3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		D9FC35C3210E68B500E1D704 /* Bingger Mobile.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Bingger Mobile.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		D9FC35C5210E68B500E1D704 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		D9FC35C7210E68B500E1D704 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
+		D9FC35CA210E68B500E1D704 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		D9FC35CF210E68B600E1D704 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		D9FC35D1210E68B600E1D704 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		D970D4181F246490008D95E3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D9FC35C0210E68B500E1D704 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -40,7 +57,9 @@
 		D970D4121F246490008D95E3 = {
 			isa = PBXGroup;
 			children = (
-				D970D41D1F246491008D95E3 /* Bingger */,
+				D9BAA15C210E6D9100A3495E /* Shared */,
+				D970D41D1F246491008D95E3 /* Bingger Desktop */,
+				D9FC35C4210E68B500E1D704 /* Bingger Mobile */,
 				D970D41C1F246491008D95E3 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -48,31 +67,51 @@
 		D970D41C1F246491008D95E3 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				D970D41B1F246491008D95E3 /* Bingger.app */,
+				D970D41B1F246491008D95E3 /* Bingger Desktop.app */,
+				D9FC35C3210E68B500E1D704 /* Bingger Mobile.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		D970D41D1F246491008D95E3 /* Bingger */ = {
+		D970D41D1F246491008D95E3 /* Bingger Desktop */ = {
 			isa = PBXGroup;
 			children = (
-				D92A78D120FAA75D00E0FA6F /* words.txt */,
 				D970D41E1F246491008D95E3 /* AppDelegate.swift */,
 				D9573A7F1F2584DA00D1356C /* BinggerWindowController.swift */,
 				D970D4201F246491008D95E3 /* BrowserViewController.swift */,
-				D970D4221F246491008D95E3 /* Assets.xcassets */,
 				D970D4241F246491008D95E3 /* Main.storyboard */,
 				D970D4271F246491008D95E3 /* Info.plist */,
 			);
-			path = Bingger;
+			path = "Bingger Desktop";
+			sourceTree = "<group>";
+		};
+		D9BAA15C210E6D9100A3495E /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				D92A78D120FAA75D00E0FA6F /* words.txt */,
+				D970D4221F246491008D95E3 /* Assets.xcassets */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		D9FC35C4210E68B500E1D704 /* Bingger Mobile */ = {
+			isa = PBXGroup;
+			children = (
+				D9FC35C5210E68B500E1D704 /* AppDelegate.swift */,
+				D9FC35C7210E68B500E1D704 /* ViewController.swift */,
+				D9FC35C9210E68B500E1D704 /* Main.storyboard */,
+				D9FC35CE210E68B600E1D704 /* LaunchScreen.storyboard */,
+				D9FC35D1210E68B600E1D704 /* Info.plist */,
+			);
+			path = "Bingger Mobile";
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		D970D41A1F246490008D95E3 /* Bingger */ = {
+		D970D41A1F246490008D95E3 /* Bingger Desktop */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = D970D42A1F246491008D95E3 /* Build configuration list for PBXNativeTarget "Bingger" */;
+			buildConfigurationList = D970D42A1F246491008D95E3 /* Build configuration list for PBXNativeTarget "Bingger Desktop" */;
 			buildPhases = (
 				D970D4171F246490008D95E3 /* Sources */,
 				D970D4181F246490008D95E3 /* Frameworks */,
@@ -82,9 +121,26 @@
 			);
 			dependencies = (
 			);
-			name = Bingger;
+			name = "Bingger Desktop";
 			productName = Bingger;
-			productReference = D970D41B1F246491008D95E3 /* Bingger.app */;
+			productReference = D970D41B1F246491008D95E3 /* Bingger Desktop.app */;
+			productType = "com.apple.product-type.application";
+		};
+		D9FC35C2210E68B500E1D704 /* Bingger Mobile */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D9FC35D4210E68B600E1D704 /* Build configuration list for PBXNativeTarget "Bingger Mobile" */;
+			buildPhases = (
+				D9FC35BF210E68B500E1D704 /* Sources */,
+				D9FC35C0210E68B500E1D704 /* Frameworks */,
+				D9FC35C1210E68B500E1D704 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Bingger Mobile";
+			productName = "Bingger Mobile";
+			productReference = D9FC35C3210E68B500E1D704 /* Bingger Mobile.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -93,7 +149,7 @@
 		D970D4131F246490008D95E3 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				LastSwiftUpdateCheck = 0830;
+				LastSwiftUpdateCheck = 0940;
 				LastUpgradeCheck = 0940;
 				ORGANIZATIONNAME = "Parthenon Studios";
 				TargetAttributes = {
@@ -101,6 +157,11 @@
 						CreatedOnToolsVersion = 8.3.3;
 						DevelopmentTeam = A3RWZMX5HE;
 						LastSwiftMigration = 0910;
+						ProvisioningStyle = Automatic;
+					};
+					D9FC35C2210E68B500E1D704 = {
+						CreatedOnToolsVersion = 9.4.1;
+						DevelopmentTeam = A3RWZMX5HE;
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -118,7 +179,8 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				D970D41A1F246490008D95E3 /* Bingger */,
+				D970D41A1F246490008D95E3 /* Bingger Desktop */,
+				D9FC35C2210E68B500E1D704 /* Bingger Mobile */,
 			);
 		};
 /* End PBXProject section */
@@ -131,6 +193,15 @@
 				D970D4231F246491008D95E3 /* Assets.xcassets in Resources */,
 				D92A78D220FAA75D00E0FA6F /* words.txt in Resources */,
 				D970D4261F246491008D95E3 /* Main.storyboard in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D9FC35C1210E68B500E1D704 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D9FC35D0210E68B600E1D704 /* LaunchScreen.storyboard in Resources */,
+				D9FC35CB210E68B500E1D704 /* Main.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -147,6 +218,15 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		D9FC35BF210E68B500E1D704 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D9FC35C8210E68B500E1D704 /* ViewController.swift in Sources */,
+				D9FC35C6210E68B500E1D704 /* AppDelegate.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXVariantGroup section */
@@ -156,6 +236,22 @@
 				D970D4251F246491008D95E3 /* Base */,
 			);
 			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+		D9FC35C9210E68B500E1D704 /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				D9FC35CA210E68B500E1D704 /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+		D9FC35CE210E68B600E1D704 /* LaunchScreen.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				D9FC35CF210E68B600E1D704 /* Base */,
+			);
+			name = LaunchScreen.storyboard;
 			sourceTree = "<group>";
 		};
 /* End PBXVariantGroup section */
@@ -278,9 +374,9 @@
 				CODE_SIGN_IDENTITY = "Mac Developer";
 				COMBINE_HIDPI_IMAGES = YES;
 				DEVELOPMENT_TEAM = A3RWZMX5HE;
-				INFOPLIST_FILE = Bingger/Info.plist;
+				INFOPLIST_FILE = "$(SRCROOT)/Bingger Desktop/Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = me.gchriswill.Bingger;
+				PRODUCT_BUNDLE_IDENTIFIER = "me.gchriswill.Bingger-Desktop";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_SWIFT3_OBJC_INFERENCE = Off;
@@ -295,13 +391,58 @@
 				CODE_SIGN_IDENTITY = "Mac Developer";
 				COMBINE_HIDPI_IMAGES = YES;
 				DEVELOPMENT_TEAM = A3RWZMX5HE;
-				INFOPLIST_FILE = Bingger/Info.plist;
+				INFOPLIST_FILE = "$(SRCROOT)/Bingger Desktop/Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = me.gchriswill.Bingger;
+				PRODUCT_BUNDLE_IDENTIFIER = "me.gchriswill.Bingger-Desktop";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_SWIFT3_OBJC_INFERENCE = Off;
 				SWIFT_VERSION = 4.0;
+			};
+			name = Release;
+		};
+		D9FC35D2210E68B600E1D704 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = A3RWZMX5HE;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				INFOPLIST_FILE = "Bingger Mobile/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 11.4;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = "me.gchriswill.Bingger-Mobile";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 4.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		D9FC35D3210E68B600E1D704 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = A3RWZMX5HE;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				INFOPLIST_FILE = "Bingger Mobile/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 11.4;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = "me.gchriswill.Bingger-Mobile";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 4.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
 		};
@@ -317,11 +458,20 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		D970D42A1F246491008D95E3 /* Build configuration list for PBXNativeTarget "Bingger" */ = {
+		D970D42A1F246491008D95E3 /* Build configuration list for PBXNativeTarget "Bingger Desktop" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				D970D42B1F246491008D95E3 /* Debug */,
 				D970D42C1F246491008D95E3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D9FC35D4210E68B600E1D704 /* Build configuration list for PBXNativeTarget "Bingger Mobile" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D9FC35D2210E68B600E1D704 /* Debug */,
+				D9FC35D3210E68B600E1D704 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
