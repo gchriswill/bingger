@@ -31,8 +31,10 @@ class BrowserViewController: NSViewController, WKNavigationDelegate {
     }
     
     // User Agent Constants
-    let macUserAgent: String = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_12_6) AppleWebKit/603.3.8 (KHTML, like Gecko) Version/10.1.2 Safari/603.3.8"
-    let iPhoneUserAgent: String = "Mozilla/5.0 (iPhone; CPU iPhone OS 10_0 like Mac OS X) AppleWebKit/602.1.38 (KHTML, like Gecko) Version/10.0 Mobile/14A300 Safari/602.1"
+    let macUserAgent: String = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_13_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/11.1.2 Safari/605.1.15"
+    let iPhoneUserAgent: String = "Mozilla/5.0 (iPhone; CPU iPhone OS 11_0 like Mac OS X) AppleWebKit/604.1.38 (KHTML, like Gecko) Version/11.0 Mobile/15A372 Safari/604.1"
+    
+    let edgeUserAgent: String = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/52.0.2743.116 Safari/537.36 Edge/15.15063"
     
     // Variables
     var timerIndex: Int = 0
@@ -122,38 +124,42 @@ class BrowserViewController: NSViewController, WKNavigationDelegate {
     
     func searcher(_ timer: Timer) {
         self.timerIndex += 1
-        switch (type:mode, actived:true) {
-        case (.desktop, timerIndex < 30):
+        switch (type: self.mode, actived:true) {
+        case (.desktop, self.timerIndex <= 3):
             print("Begins desktop cycle...")
-            browserView.customUserAgent = macUserAgent
+            self.browserView.customUserAgent = self.macUserAgent
             break
-        case (.desktop, timerIndex >= 30):
+        case (.desktop, self.timerIndex > 3):
             print("Terminating Desktop cycle...")
             print("Reseting for starting the mobile cycle")
-            mode = .mobile
-            timerIndex = 1
+            self.mode = .mobile
+            self.timerIndex = 1
             fallthrough
-        case (.mobile, timerIndex < 20):
+        case (.mobile, self.timerIndex <= 2):
             print("Begins mobile cycle...")
-            browserView.customUserAgent = iPhoneUserAgent
+            self.browserView.customUserAgent = self.iPhoneUserAgent
             break
         default:
             print("Terminating Mobile cycle...")
             print("Reseting timer")
-            timerIndex = 0
-            mode = .desktop
-            timerInterval = 0.0
-            updateTimer?.invalidate()
+            self.timerIndex = 0
+            self.timerInterval = 0.0
+            self.mode = .desktop
+            self.updateTimer?.invalidate()
             
             self.browserView.customUserAgent = macUserAgent
             self.binggerWindowController.startStopItem.setNextState()
+            
+            self.binggerWindowController.modeItem.stringValue = "\(self.mode.rawValue)"
             self.binggerWindowController.counterItem.stringValue = "Cycle: \(self.timerIndex)"
+            self.binggerWindowController.intervalItem.stringValue = "Interval: \(self.timerInterval)"
             
             let bingUrl: URL = URL(string: "http://www.bing.com/")!
             let bingReq: URLRequest = URLRequest(url:bingUrl)
             self.browserView.load(bingReq)
             return
         }
+        
         print("Runs a new cycle...")
         self.binggerWindowController.modeItem.stringValue = "\(self.mode.rawValue)"
         self.binggerWindowController.counterItem.stringValue = "Cycle: \(self.timerIndex)"
