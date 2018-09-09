@@ -9,8 +9,12 @@
 /* Begin PBXBuildFile section */
 		D92A78D220FAA75D00E0FA6F /* words.txt in Resources */ = {isa = PBXBuildFile; fileRef = D92A78D120FAA75D00E0FA6F /* words.txt */; };
 		D9573A801F2584DA00D1356C /* BinggerWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9573A7F1F2584DA00D1356C /* BinggerWindowController.swift */; };
+		D95E849D213D185F00AD8253 /* BinggerRandomWords.swift in Sources */ = {isa = PBXBuildFile; fileRef = D95E849C213D185F00AD8253 /* BinggerRandomWords.swift */; };
+		D95E849E213D2E2600AD8253 /* BinggerRandomWords.swift in Sources */ = {isa = PBXBuildFile; fileRef = D95E849C213D185F00AD8253 /* BinggerRandomWords.swift */; };
+		D95E849F213D2E4800AD8253 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D970D4221F246491008D95E3 /* Assets.xcassets */; };
+		D95E84A0213D2E4F00AD8253 /* words.txt in Resources */ = {isa = PBXBuildFile; fileRef = D92A78D120FAA75D00E0FA6F /* words.txt */; };
 		D970D41F1F246491008D95E3 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D970D41E1F246491008D95E3 /* AppDelegate.swift */; };
-		D970D4211F246491008D95E3 /* BrowserViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D970D4201F246491008D95E3 /* BrowserViewController.swift */; };
+		D970D4211F246491008D95E3 /* DesktopBrowserViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D970D4201F246491008D95E3 /* DesktopBrowserViewController.swift */; };
 		D970D4231F246491008D95E3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D970D4221F246491008D95E3 /* Assets.xcassets */; };
 		D970D4261F246491008D95E3 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = D970D4241F246491008D95E3 /* Main.storyboard */; };
 		D9FC35C6210E68B500E1D704 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9FC35C5210E68B500E1D704 /* AppDelegate.swift */; };
@@ -22,9 +26,10 @@
 /* Begin PBXFileReference section */
 		D92A78D120FAA75D00E0FA6F /* words.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = words.txt; sourceTree = "<group>"; };
 		D9573A7F1F2584DA00D1356C /* BinggerWindowController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BinggerWindowController.swift; sourceTree = "<group>"; };
+		D95E849C213D185F00AD8253 /* BinggerRandomWords.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BinggerRandomWords.swift; sourceTree = "<group>"; };
 		D970D41B1F246491008D95E3 /* Bingger Desktop.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Bingger Desktop.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		D970D41E1F246491008D95E3 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
-		D970D4201F246491008D95E3 /* BrowserViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowserViewController.swift; sourceTree = "<group>"; };
+		D970D4201F246491008D95E3 /* DesktopBrowserViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesktopBrowserViewController.swift; sourceTree = "<group>"; };
 		D970D4221F246491008D95E3 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		D970D4251F246491008D95E3 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		D970D4271F246491008D95E3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -78,7 +83,7 @@
 			children = (
 				D970D41E1F246491008D95E3 /* AppDelegate.swift */,
 				D9573A7F1F2584DA00D1356C /* BinggerWindowController.swift */,
-				D970D4201F246491008D95E3 /* BrowserViewController.swift */,
+				D970D4201F246491008D95E3 /* DesktopBrowserViewController.swift */,
 				D970D4241F246491008D95E3 /* Main.storyboard */,
 				D970D4271F246491008D95E3 /* Info.plist */,
 			);
@@ -90,6 +95,7 @@
 			children = (
 				D92A78D120FAA75D00E0FA6F /* words.txt */,
 				D970D4221F246491008D95E3 /* Assets.xcassets */,
+				D95E849C213D185F00AD8253 /* BinggerRandomWords.swift */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -200,6 +206,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D95E84A0213D2E4F00AD8253 /* words.txt in Resources */,
+				D95E849F213D2E4800AD8253 /* Assets.xcassets in Resources */,
 				D9FC35D0210E68B600E1D704 /* LaunchScreen.storyboard in Resources */,
 				D9FC35CB210E68B500E1D704 /* Main.storyboard in Resources */,
 			);
@@ -213,7 +221,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				D9573A801F2584DA00D1356C /* BinggerWindowController.swift in Sources */,
-				D970D4211F246491008D95E3 /* BrowserViewController.swift in Sources */,
+				D970D4211F246491008D95E3 /* DesktopBrowserViewController.swift in Sources */,
+				D95E849D213D185F00AD8253 /* BinggerRandomWords.swift in Sources */,
 				D970D41F1F246491008D95E3 /* AppDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -222,6 +231,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D95E849E213D2E2600AD8253 /* BinggerRandomWords.swift in Sources */,
 				D9FC35C8210E68B500E1D704 /* MobileBrowserViewController.swift in Sources */,
 				D9FC35C6210E68B500E1D704 /* AppDelegate.swift in Sources */,
 			);

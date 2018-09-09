@@ -1,5 +1,5 @@
 //
-//  ViewController.swift
+//  DesktopBrowserViewController.swift
 //  Bingger Desktop
 //
 //  Created by Christopher Gonzalez on 7/23/17.
@@ -12,6 +12,9 @@
 // User Agent of Safari on Mac
 // Mozilla/5.0 (Macintosh; Intel Mac OS X 10_12_6) AppleWebKit/603.3.8 (KHTML, like Gecko) Version/10.1.2 Safari/603.3.8
 
+// User Anget of Edge (General)
+// Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/52.0.2743.116 Safari/537.36 Edge/15.15063
+
 // Random word
 // http://setgetgo.com/randomword/get.php (DEPRECATED)
 // Using a local bank of words in file "words.txt" instead of URL
@@ -19,7 +22,14 @@
 import Cocoa
 import WebKit
 
-class BrowserViewController: NSViewController, WKNavigationDelegate {
+class DesktopBrowserViewController: NSViewController, WKNavigationDelegate {
+    
+    let desktopInterval: Int = 30
+    let mobileInterval: Int = 20
+    let edgeInterval: Int = 4
+    
+    let windowWidth: CGFloat = 1280.0
+    let windowHeigth: CGFloat = 768.0
     
     // Outlets
     @IBOutlet var browserView: WKWebView!
@@ -28,6 +38,7 @@ class BrowserViewController: NSViewController, WKNavigationDelegate {
     enum BinggerMode: String {
         case desktop = "Desktop"
         case mobile = "Mobile"
+        case edge = "Edge"
     }
     
     // User Agent Constants
@@ -49,19 +60,11 @@ class BrowserViewController: NSViewController, WKNavigationDelegate {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        if let wordsFilePath = Bundle.main.path(forResource: "words", ofType: "txt"), wordLines.isEmpty {
-            do {
-                wordLines = try String(contentsOfFile: wordsFilePath).components(separatedBy: .newlines)
-                _ = wordLines.popLast()
-            } catch {
-                print("Error: \(error)")
-            }
-        }
-        
+        wordLines = BinggerRandomWords.wordsCollection()
         binggerWindowController = NSApplication.shared.windows.first?.windowController as! BinggerWindowController
         
-        self.view.frame.size.width = 1280.0
-        self.view.frame.size.height = 768.0
+        self.view.frame.size.width = windowWidth
+        self.view.frame.size.height = windowHeigth
     }
     
     override func viewDidAppear() {
@@ -98,22 +101,6 @@ class BrowserViewController: NSViewController, WKNavigationDelegate {
         // Update the view, if already loaded.
         }
     }
-    
-    func getRandomWord() -> String {
-        guard !wordLines.isEmpty else {
-            return ""
-        }
-        
-        let count: Int = wordLines.count
-        let randomNumber1: Int = Int(arc4random_uniform(numericCast(count)))
-        var randomNumber2: Int = Int(arc4random_uniform(numericCast(count)))
-        
-        while randomNumber1 == randomNumber2 {
-            randomNumber2 = Int(arc4random_uniform(numericCast(count)))
-        }
-        
-        return wordLines[randomNumber1] + "+" + wordLines[randomNumber2]
-    }
 
     // Custom Functions
     func timerSetUp(){
@@ -125,22 +112,32 @@ class BrowserViewController: NSViewController, WKNavigationDelegate {
     func searcher(_ timer: Timer) {
         self.timerIndex += 1
         switch (type: self.mode, actived:true) {
-        case (.desktop, self.timerIndex <= 3):
-            print("Begins desktop cycle...")
+        case (.desktop, self.timerIndex <= desktopInterval):
+            print("Begins desktop cycle #\(timerIndex)")
             self.browserView.customUserAgent = self.macUserAgent
             break
-        case (.desktop, self.timerIndex > 3):
-            print("Terminating Desktop cycle...")
+        case (.desktop, self.timerIndex > desktopInterval):
+            print("Terminating Desktop cycle #\(timerIndex)")
             print("Reseting for starting the mobile cycle")
             self.mode = .mobile
             self.timerIndex = 1
             fallthrough
-        case (.mobile, self.timerIndex <= 2):
-            print("Begins mobile cycle...")
+        case (.mobile, self.timerIndex <= mobileInterval):
+            print("Begins mobile cycle #\(timerIndex)")
             self.browserView.customUserAgent = self.iPhoneUserAgent
             break
+        case (.mobile, self.timerIndex > mobileInterval):
+            print("Terminating mobile cycle #\(timerIndex)")
+            print("Reseting for starting the Edge cycle")
+            self.mode = .edge
+            self.timerIndex = 1
+            fallthrough
+        case (.edge, self.timerIndex <= edgeInterval):
+            print("Begins Edge cycle #\(timerIndex)")
+            self.browserView.customUserAgent = self.edgeUserAgent
+            break
         default:
-            print("Terminating Mobile cycle...")
+            print("Terminating Edge cycle with #\(timerIndex)")
             print("Reseting timer")
             self.timerIndex = 0
             self.timerInterval = 0.0
@@ -167,15 +164,13 @@ class BrowserViewController: NSViewController, WKNavigationDelegate {
     }
     
     func runCycle(){
-        //self.view.frame.size = CGSize(width: 1280.0, height: 768.0)
-        //binggerWindowController.window?.animator().setContentSize( CGSize(width: 1280.0, height: 768.0))
-        let randomWord: String = self.getRandomWord()
-        timerInterval = Double(randomWord.count)
-        timerSetUp()
-        
+        print("@gchriswill -> DesktopBrowserViewController: Running cycle with #\(timerIndex)")
+        let randomWord: String = BinggerRandomWords.wordsRandom(fromCollection: wordLines, numberOfWords: 1)
         let bingUrl: URL = URL(string: "http://www.bing.com/search?q=" + randomWord)!
         let bingReq: URLRequest = URLRequest(url:bingUrl)
-        self.browserView.load(bingReq)
+        browserView.load(bingReq)
+        timerInterval = Double(randomWord.count)
+        timerSetUp()
     }
 
     func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {

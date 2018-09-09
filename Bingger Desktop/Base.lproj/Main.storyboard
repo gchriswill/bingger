@@ -288,10 +288,10 @@
             </objects>
             <point key="canvasLocation" x="75" y="250"/>
         </scene>
-        <!--Bingger Browser-->
+        <!--Bingger Desktop Browser-->
         <scene sceneID="hIz-AP-VOD">
             <objects>
-                <viewController title="Bingger Browser" id="XfG-lQ-9wD" customClass="BrowserViewController" customModule="Bingger_Desktop" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController title="Bingger Desktop Browser" id="XfG-lQ-9wD" customClass="DesktopBrowserViewController" customModule="Bingger_Desktop" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" wantsLayer="YES" id="m2S-Jp-Qdl">
                         <rect key="frame" x="0.0" y="0.0" width="512" height="512"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
