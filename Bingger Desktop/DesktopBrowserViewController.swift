@@ -53,15 +53,19 @@ class DesktopBrowserViewController: NSViewController, WKNavigationDelegate {
     var mode: BinggerMode = .desktop
     var timerInterval: TimeInterval = 0.0;
     
-    var binggerWindowController: BinggerWindowController!
     var wordLines: [String] = [String]()
+    
+    var binggerWindowController: BinggerWindowController? {
+        get {
+            return NSApplication.shared.windows.first?.windowController as? BinggerWindowController
+        }
+    }
     
     // Overrides
     override func viewDidLoad() {
         super.viewDidLoad()
         
         wordLines = BinggerRandomWords.wordsCollection()
-        binggerWindowController = NSApplication.shared.windows.first?.windowController as! BinggerWindowController
         
         self.view.frame.size.width = windowWidth
         self.view.frame.size.height = windowHeigth
@@ -80,12 +84,12 @@ class DesktopBrowserViewController: NSViewController, WKNavigationDelegate {
         timerIndex = 0
         mode = .desktop
         
-        self.binggerWindowController.intervalItem.stringValue = "Interval: \(self.timerInterval)"
-        self.binggerWindowController.counterItem.stringValue = "Cycle: \(self.timerIndex)"
-        self.binggerWindowController.modeItem.stringValue = "\(self.mode.rawValue)"
+        self.binggerWindowController?.intervalItem.stringValue = "Interval: \(self.timerInterval)"
+        self.binggerWindowController?.counterItem.stringValue = "Cycle: \(self.timerIndex)"
+        self.binggerWindowController?.modeItem.stringValue = "\(self.mode.rawValue)"
         
-        if self.binggerWindowController.startStopItem.state == .on {
-            self.binggerWindowController.startStopItem.setNextState()
+        if self.binggerWindowController?.startStopItem.state == .on {
+            self.binggerWindowController?.startStopItem.setNextState()
         }
     }
     
@@ -105,7 +109,7 @@ class DesktopBrowserViewController: NSViewController, WKNavigationDelegate {
     // Custom Functions
     func timerSetUp(){
         print("Initializing the timer...")
-        self.binggerWindowController.intervalItem.stringValue = "Interval: \(self.timerInterval)"
+        self.binggerWindowController?.intervalItem.stringValue = "Interval: \(self.timerInterval)"
         updateTimer = Timer.scheduledTimer(withTimeInterval: timerInterval, repeats: false, block: self.searcher)
     }
     
@@ -145,11 +149,11 @@ class DesktopBrowserViewController: NSViewController, WKNavigationDelegate {
             self.updateTimer?.invalidate()
             
             self.browserView.customUserAgent = macUserAgent
-            self.binggerWindowController.startStopItem.setNextState()
+            self.binggerWindowController?.startStopItem.setNextState()
             
-            self.binggerWindowController.modeItem.stringValue = "\(self.mode.rawValue)"
-            self.binggerWindowController.counterItem.stringValue = "Cycle: \(self.timerIndex)"
-            self.binggerWindowController.intervalItem.stringValue = "Interval: \(self.timerInterval)"
+            self.binggerWindowController?.modeItem.stringValue = "\(self.mode.rawValue)"
+            self.binggerWindowController?.counterItem.stringValue = "Cycle: \(self.timerIndex)"
+            self.binggerWindowController?.intervalItem.stringValue = "Interval: \(self.timerInterval)"
             
             let bingUrl: URL = URL(string: "http://www.bing.com/")!
             let bingReq: URLRequest = URLRequest(url:bingUrl)
@@ -158,14 +162,14 @@ class DesktopBrowserViewController: NSViewController, WKNavigationDelegate {
         }
         
         print("Runs a new cycle...")
-        self.binggerWindowController.modeItem.stringValue = "\(self.mode.rawValue)"
-        self.binggerWindowController.counterItem.stringValue = "Cycle: \(self.timerIndex)"
+        self.binggerWindowController?.modeItem.stringValue = "\(self.mode.rawValue)"
+        self.binggerWindowController?.counterItem.stringValue = "Cycle: \(self.timerIndex)"
         self.runCycle()
     }
     
     func runCycle(){
         print("@gchriswill -> DesktopBrowserViewController: Running cycle with #\(timerIndex)")
-        let randomWord: String = BinggerRandomWords.wordsRandom(fromCollection: wordLines, numberOfWords: 1)
+        let randomWord: String = BinggerRandomWords.wordsRandom(fromCollection: wordLines, numberOfWords: 2)
         let bingUrl: URL = URL(string: "http://www.bing.com/search?q=" + randomWord)!
         let bingReq: URLRequest = URLRequest(url:bingUrl)
         browserView.load(bingReq)
@@ -174,10 +178,10 @@ class DesktopBrowserViewController: NSViewController, WKNavigationDelegate {
     }
 
     func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
-        binggerWindowController.progressIdicatorItem.startAnimation(nil)
+        self.binggerWindowController?.progressIdicatorItem.startAnimation(nil)
     }
     
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
-        binggerWindowController.progressIdicatorItem.stopAnimation(nil)
+        self.binggerWindowController?.progressIdicatorItem.stopAnimation(nil)
     }
 }
