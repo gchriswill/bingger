@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>BinggerIntervals</key>
+	<dict>
+		<key>desktop</key>
+		<integer>30</integer>
+		<key>mobile</key>
+		<integer>20</integer>
+		<key>edge</key>
+		<integer>4</integer>
+	</dict>
+	<key>BinggerUserAgents</key>
+	<dict>
+		<key>desktop</key>
+		<string>Mozilla/5.0 (Macintosh; Intel Mac OS X 10_14_2) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/12.0.2 Safari/605.1.15</string>
+		<key>mobile</key>
+		<string>Mozilla/5.0 (iPhone; CPU iPhone OS 11_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/11.0 Mobile/15E148 Safari/604.1</string>
+		<key>edge</key>
+		<string>Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.36 Edge/16.16299</string>
+	</dict>
+</dict>
+</plist>

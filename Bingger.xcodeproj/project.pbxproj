@@ -7,6 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		D902524521E5C7D100847EEE /* config.plist in Resources */ = {isa = PBXBuildFile; fileRef = D902524421E5C7D100847EEE /* config.plist */; };
+		D902524621E5C7D100847EEE /* config.plist in Resources */ = {isa = PBXBuildFile; fileRef = D902524421E5C7D100847EEE /* config.plist */; };
+		D902524821E5CB9A00847EEE /* Config.swift in Sources */ = {isa = PBXBuildFile; fileRef = D902524721E5CB9A00847EEE /* Config.swift */; };
+		D902524921E5CB9A00847EEE /* Config.swift in Sources */ = {isa = PBXBuildFile; fileRef = D902524721E5CB9A00847EEE /* Config.swift */; };
 		D92A78D220FAA75D00E0FA6F /* words.txt in Resources */ = {isa = PBXBuildFile; fileRef = D92A78D120FAA75D00E0FA6F /* words.txt */; };
 		D9573A801F2584DA00D1356C /* BinggerWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9573A7F1F2584DA00D1356C /* BinggerWindowController.swift */; };
 		D95E849D213D185F00AD8253 /* BinggerRandomWords.swift in Sources */ = {isa = PBXBuildFile; fileRef = D95E849C213D185F00AD8253 /* BinggerRandomWords.swift */; };
@@ -24,6 +28,8 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		D902524421E5C7D100847EEE /* config.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = config.plist; sourceTree = "<group>"; };
+		D902524721E5CB9A00847EEE /* Config.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Config.swift; sourceTree = "<group>"; };
 		D92A78D120FAA75D00E0FA6F /* words.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = words.txt; sourceTree = "<group>"; };
 		D9573A7F1F2584DA00D1356C /* BinggerWindowController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BinggerWindowController.swift; sourceTree = "<group>"; };
 		D95E849C213D185F00AD8253 /* BinggerRandomWords.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BinggerRandomWords.swift; sourceTree = "<group>"; };
@@ -96,6 +102,8 @@
 				D92A78D120FAA75D00E0FA6F /* words.txt */,
 				D970D4221F246491008D95E3 /* Assets.xcassets */,
 				D95E849C213D185F00AD8253 /* BinggerRandomWords.swift */,
+				D902524421E5C7D100847EEE /* config.plist */,
+				D902524721E5CB9A00847EEE /* Config.swift */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -169,6 +177,11 @@
 						CreatedOnToolsVersion = 9.4.1;
 						DevelopmentTeam = A3RWZMX5HE;
 						ProvisioningStyle = Automatic;
+						SystemCapabilities = {
+							com.apple.Keychain = {
+								enabled = 0;
+							};
+						};
 					};
 				};
 			};
@@ -196,6 +209,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D902524521E5C7D100847EEE /* config.plist in Resources */,
 				D970D4231F246491008D95E3 /* Assets.xcassets in Resources */,
 				D92A78D220FAA75D00E0FA6F /* words.txt in Resources */,
 				D970D4261F246491008D95E3 /* Main.storyboard in Resources */,
@@ -210,6 +224,7 @@
 				D95E849F213D2E4800AD8253 /* Assets.xcassets in Resources */,
 				D9FC35D0210E68B600E1D704 /* LaunchScreen.storyboard in Resources */,
 				D9FC35CB210E68B500E1D704 /* Main.storyboard in Resources */,
+				D902524621E5C7D100847EEE /* config.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -222,6 +237,7 @@
 			files = (
 				D9573A801F2584DA00D1356C /* BinggerWindowController.swift in Sources */,
 				D970D4211F246491008D95E3 /* DesktopBrowserViewController.swift in Sources */,
+				D902524821E5CB9A00847EEE /* Config.swift in Sources */,
 				D95E849D213D185F00AD8253 /* BinggerRandomWords.swift in Sources */,
 				D970D41F1F246491008D95E3 /* AppDelegate.swift in Sources */,
 			);
@@ -232,6 +248,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				D95E849E213D2E2600AD8253 /* BinggerRandomWords.swift in Sources */,
+				D902524921E5CB9A00847EEE /* Config.swift in Sources */,
 				D9FC35C8210E68B500E1D704 /* MobileBrowserViewController.swift in Sources */,
 				D9FC35C6210E68B500E1D704 /* AppDelegate.swift in Sources */,
 			);
@@ -322,7 +339,7 @@
 				SDKROOT = macosx;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-				SWIFT_VERSION = 4.0;
+				SWIFT_VERSION = 4.2;
 			};
 			name = Debug;
 		};
@@ -373,7 +390,7 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = macosx;
 				SWIFT_OPTIMIZATION_LEVEL = "-Owholemodule";
-				SWIFT_VERSION = 4.0;
+				SWIFT_VERSION = 4.2;
 			};
 			name = Release;
 		};
@@ -390,7 +407,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_SWIFT3_OBJC_INFERENCE = Off;
-				SWIFT_VERSION = 4.0;
+				SWIFT_VERSION = 4.2;
 			};
 			name = Debug;
 		};
@@ -407,7 +424,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_SWIFT3_OBJC_INFERENCE = Off;
-				SWIFT_VERSION = 4.0;
+				SWIFT_VERSION = 4.2;
 			};
 			name = Release;
 		};
@@ -428,7 +445,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "me.gchriswill.Bingger-Mobile";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
-				SWIFT_VERSION = 4.0;
+				SWIFT_VERSION = 4.2;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
@@ -450,7 +467,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "me.gchriswill.Bingger-Mobile";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
-				SWIFT_VERSION = 4.0;
+				SWIFT_VERSION = 4.2;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VALIDATE_PRODUCT = YES;
 			};

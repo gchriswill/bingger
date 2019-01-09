@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="14113" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="d2H-tv-E3w">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="14460.31" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="d2H-tv-E3w">
     <device id="retina4_0" orientation="portrait">
         <adaptation id="fullscreen"/>
     </device>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="14088"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="14460.20"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
@@ -41,7 +41,12 @@
                     </view>
                     <toolbarItems>
                         <barButtonItem style="plain" systemItem="flexibleSpace" id="PFE-EV-Ghe"/>
-                        <barButtonItem systemItem="action" id="seY-GA-PYJ"/>
+                        <barButtonItem title="Word Count Per Search" id="seY-GA-PYJ">
+                            <connections>
+                                <action selector="changeWordCount:" destination="BYZ-38-t0r" id="vtl-sd-k0A"/>
+                            </connections>
+                        </barButtonItem>
+                        <barButtonItem style="plain" systemItem="flexibleSpace" id="1Aj-Hj-Ifm"/>
                     </toolbarItems>
                     <navigationItem key="navigationItem" title="Bingger" prompt="  " id="ZIg-Jw-rMy"/>
                     <simulatedToolbarMetrics key="simulatedBottomBarMetrics"/>
@@ -50,6 +55,7 @@
                         <outlet property="browserView" destination="iU1-pK-w3T" id="r2I-2c-Ll0"/>
                         <outlet property="playButton" destination="uR5-Rr-G4r" id="exX-nj-qPc"/>
                         <outlet property="progressBar" destination="PoT-gL-RjS" id="doD-jV-VFt"/>
+                        <outlet property="searchWordCountButton" destination="seY-GA-PYJ" id="gKX-uc-mme"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>

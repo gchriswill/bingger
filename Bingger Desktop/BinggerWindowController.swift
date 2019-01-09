@@ -8,7 +8,7 @@
 
 import Cocoa
 
-class BinggerWindowController: NSWindowController {
+class BinggerWindowController: NSWindowController, NSWindowDelegate {
     
     @IBOutlet var startStopItem: NSButton!
     @IBOutlet var modeItem: NSTextField!

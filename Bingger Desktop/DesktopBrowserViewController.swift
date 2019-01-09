@@ -22,38 +22,20 @@
 import Cocoa
 import WebKit
 
-class DesktopBrowserViewController: NSViewController, WKNavigationDelegate {
-    
-    let desktopInterval: Int = 30
-    let mobileInterval: Int = 20
-    let edgeInterval: Int = 4
-    
-    let windowWidth: CGFloat = 1280.0
-    let windowHeigth: CGFloat = 768.0
+class DesktopBrowserViewController: NSViewController {
     
     // Outlets
     @IBOutlet var browserView: WKWebView!
     
-    // Enums
-    enum BinggerMode: String {
-        case desktop = "Desktop"
-        case mobile = "Mobile"
-        case edge = "Edge"
-    }
-    
-    // User Agent Constants
-    let macUserAgent: String = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_13_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/11.1.2 Safari/605.1.15"
-    let iPhoneUserAgent: String = "Mozilla/5.0 (iPhone; CPU iPhone OS 11_0 like Mac OS X) AppleWebKit/604.1.38 (KHTML, like Gecko) Version/11.0 Mobile/15A372 Safari/604.1"
-    
-    let edgeUserAgent: String = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/52.0.2743.116 Safari/537.36 Edge/15.15063"
-    
     // Variables
+    var words: [String] = [String]()
+    
     var timerIndex: Int = 0
     var updateTimer: Timer? = nil
-    var mode: BinggerMode = .desktop
-    var timerInterval: TimeInterval = 0.0;
+    var timerInterval: TimeInterval = 0.0
     
-    var wordLines: [String] = [String]()
+    var config: Config!
+    var mode: Config.BinggerMode = .desktop
     
     var binggerWindowController: BinggerWindowController? {
         get {
@@ -65,10 +47,13 @@ class DesktopBrowserViewController: NSViewController, WKNavigationDelegate {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        wordLines = BinggerRandomWords.wordsCollection()
+        guard let configuration = Config.initConfig()  else {
+            fatalError("@gchriswill -> Ternimating due to nil configuration")
+        }
         
-        self.view.frame.size.width = windowWidth
-        self.view.frame.size.height = windowHeigth
+        config = configuration
+        
+        words = BinggerRandomWords.wordsCollection()
     }
     
     override func viewDidAppear() {
@@ -77,12 +62,9 @@ class DesktopBrowserViewController: NSViewController, WKNavigationDelegate {
         let bingUrl: URL = URL(string: "http://www.bing.com/")!
         let bingReq: URLRequest = URLRequest(url:bingUrl)
         
-        browserView.allowsBackForwardNavigationGestures = true
-        browserView.customUserAgent = macUserAgent
+        reset()
+        
         browserView.load(bingReq)
-        timerInterval = 0.0
-        timerIndex = 0
-        mode = .desktop
         
         self.binggerWindowController?.intervalItem.stringValue = "Interval: \(self.timerInterval)"
         self.binggerWindowController?.counterItem.stringValue = "Cycle: \(self.timerIndex)"
@@ -105,50 +87,71 @@ class DesktopBrowserViewController: NSViewController, WKNavigationDelegate {
         // Update the view, if already loaded.
         }
     }
+}
 
-    // Custom Functions
-    func timerSetUp(){
+extension DesktopBrowserViewController {
+    
+    func reset() -> Void {
+        
+        timerIndex = 0
+        timerInterval = 0.0
+        mode = .desktop
+        updateTimer?.invalidate()
+        browserView.customUserAgent = config.BinggerUserAgents[mode.rawValue.lowercased()]
+    }
+    
+    func timerSetUp() -> Void {
+        
         print("Initializing the timer...")
         self.binggerWindowController?.intervalItem.stringValue = "Interval: \(self.timerInterval)"
         updateTimer = Timer.scheduledTimer(withTimeInterval: timerInterval, repeats: false, block: self.searcher)
     }
     
-    func searcher(_ timer: Timer) {
+    func runCycle() -> Void {
+        
+        print("@gchriswill -> DesktopBrowserViewController: Running cycle with #\(timerIndex)")
+        let randomWord: String = BinggerRandomWords.wordsRandom(fromCollection: words, numberOfWords: 1)
+        let bingUrl: URL = URL(string: "http://www.bing.com/search?q=" + randomWord)!
+        let bingReq: URLRequest = URLRequest(url:bingUrl)
+        browserView.load(bingReq)
+        timerInterval = Double(randomWord.count)
+        timerSetUp()
+    }
+    
+    func searcher(_ timer: Timer) -> Void {
+        
         self.timerIndex += 1
-        switch (type: self.mode, actived:true) {
-        case (.desktop, self.timerIndex <= desktopInterval):
+        switch (type: self.mode, actived: true) {
+        case (.desktop, self.timerIndex <= config.BinggerIntervals[mode.rawValue.lowercased()] ?? 0):
             print("Begins desktop cycle #\(timerIndex)")
-            self.browserView.customUserAgent = self.macUserAgent
+            self.browserView.customUserAgent = self.config.BinggerUserAgents[mode.rawValue.lowercased()]
             break
-        case (.desktop, self.timerIndex > desktopInterval):
+        case (.desktop, self.timerIndex > config.BinggerIntervals[mode.rawValue.lowercased()] ?? 0):
             print("Terminating Desktop cycle #\(timerIndex)")
             print("Reseting for starting the mobile cycle")
             self.mode = .mobile
             self.timerIndex = 1
             fallthrough
-        case (.mobile, self.timerIndex <= mobileInterval):
+        case (.mobile, self.timerIndex <= config.BinggerIntervals[mode.rawValue.lowercased()] ?? 0):
             print("Begins mobile cycle #\(timerIndex)")
-            self.browserView.customUserAgent = self.iPhoneUserAgent
+            self.browserView.customUserAgent = config.BinggerUserAgents[mode.rawValue.lowercased()]
             break
-        case (.mobile, self.timerIndex > mobileInterval):
+        case (.mobile, self.timerIndex > config.BinggerIntervals[mode.rawValue.lowercased()] ?? 0):
             print("Terminating mobile cycle #\(timerIndex)")
             print("Reseting for starting the Edge cycle")
             self.mode = .edge
             self.timerIndex = 1
             fallthrough
-        case (.edge, self.timerIndex <= edgeInterval):
+        case (.edge, self.timerIndex <= config.BinggerIntervals[mode.rawValue.lowercased()] ?? 0):
             print("Begins Edge cycle #\(timerIndex)")
-            self.browserView.customUserAgent = self.edgeUserAgent
+            self.browserView.customUserAgent = config.BinggerUserAgents[mode.rawValue.lowercased()]
             break
         default:
             print("Terminating Edge cycle with #\(timerIndex)")
             print("Reseting timer")
-            self.timerIndex = 0
-            self.timerInterval = 0.0
-            self.mode = .desktop
-            self.updateTimer?.invalidate()
             
-            self.browserView.customUserAgent = macUserAgent
+            reset()
+            
             self.binggerWindowController?.startStopItem.setNextState()
             
             self.binggerWindowController?.modeItem.stringValue = "\(self.mode.rawValue)"
@@ -166,17 +169,10 @@ class DesktopBrowserViewController: NSViewController, WKNavigationDelegate {
         self.binggerWindowController?.counterItem.stringValue = "Cycle: \(self.timerIndex)"
         self.runCycle()
     }
-    
-    func runCycle(){
-        print("@gchriswill -> DesktopBrowserViewController: Running cycle with #\(timerIndex)")
-        let randomWord: String = BinggerRandomWords.wordsRandom(fromCollection: wordLines, numberOfWords: 2)
-        let bingUrl: URL = URL(string: "http://www.bing.com/search?q=" + randomWord)!
-        let bingReq: URLRequest = URLRequest(url:bingUrl)
-        browserView.load(bingReq)
-        timerInterval = Double(randomWord.count)
-        timerSetUp()
-    }
+}
 
+extension DesktopBrowserViewController: WKNavigationDelegate {
+    
     func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
         self.binggerWindowController?.progressIdicatorItem.startAnimation(nil)
     }
