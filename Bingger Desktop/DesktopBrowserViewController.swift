@@ -35,7 +35,7 @@ class DesktopBrowserViewController: NSViewController {
     var timerInterval: TimeInterval = 0.0
     
     var config: Config!
-    var mode: Config.BinggerMode = .desktop
+    var mode: Manager.BinggerMode = .desktop
     
     var binggerWindowController: BinggerWindowController? {
         get {

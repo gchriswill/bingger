@@ -13,12 +13,6 @@ public struct Config: Decodable {
     let BinggerIntervals: [String: Int]
     let BinggerUserAgents: [String: String]
     
-    public enum BinggerMode: String {
-        case desktop = "Desktop"
-        case mobile = "Mobile"
-        case edge = "Edge"
-    }
-    
     private enum CodingKeys: String, CodingKey {
         case BinggerIntervals, BinggerUserAgents
     }

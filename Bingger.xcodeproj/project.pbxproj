@@ -11,6 +11,8 @@
 		D902524621E5C7D100847EEE /* config.plist in Resources */ = {isa = PBXBuildFile; fileRef = D902524421E5C7D100847EEE /* config.plist */; };
 		D902524821E5CB9A00847EEE /* Config.swift in Sources */ = {isa = PBXBuildFile; fileRef = D902524721E5CB9A00847EEE /* Config.swift */; };
 		D902524921E5CB9A00847EEE /* Config.swift in Sources */ = {isa = PBXBuildFile; fileRef = D902524721E5CB9A00847EEE /* Config.swift */; };
+		D902524B21E71FE600847EEE /* Manager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D902524A21E71FE600847EEE /* Manager.swift */; };
+		D902524C21E71FE700847EEE /* Manager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D902524A21E71FE600847EEE /* Manager.swift */; };
 		D92A78D220FAA75D00E0FA6F /* words.txt in Resources */ = {isa = PBXBuildFile; fileRef = D92A78D120FAA75D00E0FA6F /* words.txt */; };
 		D9573A801F2584DA00D1356C /* BinggerWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9573A7F1F2584DA00D1356C /* BinggerWindowController.swift */; };
 		D95E849D213D185F00AD8253 /* BinggerRandomWords.swift in Sources */ = {isa = PBXBuildFile; fileRef = D95E849C213D185F00AD8253 /* BinggerRandomWords.swift */; };
@@ -30,6 +32,7 @@
 /* Begin PBXFileReference section */
 		D902524421E5C7D100847EEE /* config.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = config.plist; sourceTree = "<group>"; };
 		D902524721E5CB9A00847EEE /* Config.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Config.swift; sourceTree = "<group>"; };
+		D902524A21E71FE600847EEE /* Manager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Manager.swift; sourceTree = "<group>"; };
 		D92A78D120FAA75D00E0FA6F /* words.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = words.txt; sourceTree = "<group>"; };
 		D9573A7F1F2584DA00D1356C /* BinggerWindowController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BinggerWindowController.swift; sourceTree = "<group>"; };
 		D95E849C213D185F00AD8253 /* BinggerRandomWords.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BinggerRandomWords.swift; sourceTree = "<group>"; };
@@ -104,6 +107,7 @@
 				D95E849C213D185F00AD8253 /* BinggerRandomWords.swift */,
 				D902524421E5C7D100847EEE /* config.plist */,
 				D902524721E5CB9A00847EEE /* Config.swift */,
+				D902524A21E71FE600847EEE /* Manager.swift */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -164,7 +168,7 @@
 			isa = PBXProject;
 			attributes = {
 				LastSwiftUpdateCheck = 0940;
-				LastUpgradeCheck = 0940;
+				LastUpgradeCheck = 1140;
 				ORGANIZATIONNAME = "Parthenon Studios";
 				TargetAttributes = {
 					D970D41A1F246490008D95E3 = {
@@ -176,8 +180,12 @@
 					D9FC35C2210E68B500E1D704 = {
 						CreatedOnToolsVersion = 9.4.1;
 						DevelopmentTeam = A3RWZMX5HE;
+						LastSwiftMigration = 1140;
 						ProvisioningStyle = Automatic;
 						SystemCapabilities = {
+							com.apple.BackgroundModes = {
+								enabled = 0;
+							};
 							com.apple.Keychain = {
 								enabled = 0;
 							};
@@ -187,7 +195,7 @@
 			};
 			buildConfigurationList = D970D4161F246490008D95E3 /* Build configuration list for PBXProject "Bingger" */;
 			compatibilityVersion = "Xcode 3.2";
-			developmentRegion = English;
+			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
@@ -238,6 +246,7 @@
 				D9573A801F2584DA00D1356C /* BinggerWindowController.swift in Sources */,
 				D970D4211F246491008D95E3 /* DesktopBrowserViewController.swift in Sources */,
 				D902524821E5CB9A00847EEE /* Config.swift in Sources */,
+				D902524B21E71FE600847EEE /* Manager.swift in Sources */,
 				D95E849D213D185F00AD8253 /* BinggerRandomWords.swift in Sources */,
 				D970D41F1F246491008D95E3 /* AppDelegate.swift in Sources */,
 			);
@@ -248,6 +257,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				D95E849E213D2E2600AD8253 /* BinggerRandomWords.swift in Sources */,
+				D902524C21E71FE700847EEE /* Manager.swift in Sources */,
 				D902524921E5CB9A00847EEE /* Config.swift in Sources */,
 				D9FC35C8210E68B500E1D704 /* MobileBrowserViewController.swift in Sources */,
 				D9FC35C6210E68B500E1D704 /* AppDelegate.swift in Sources */,
@@ -288,6 +298,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
@@ -347,6 +358,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
@@ -401,6 +413,7 @@
 				CODE_SIGN_IDENTITY = "Mac Developer";
 				COMBINE_HIDPI_IMAGES = YES;
 				DEVELOPMENT_TEAM = A3RWZMX5HE;
+				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = "$(SRCROOT)/Bingger Desktop/Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = "me.gchriswill.Bingger-Desktop";
@@ -418,6 +431,7 @@
 				CODE_SIGN_IDENTITY = "Mac Developer";
 				COMBINE_HIDPI_IMAGES = YES;
 				DEVELOPMENT_TEAM = A3RWZMX5HE;
+				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = "$(SRCROOT)/Bingger Desktop/Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = "me.gchriswill.Bingger-Desktop";
@@ -445,7 +459,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "me.gchriswill.Bingger-Mobile";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
-				SWIFT_VERSION = 4.2;
+				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
@@ -467,7 +481,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "me.gchriswill.Bingger-Mobile";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
-				SWIFT_VERSION = 4.2;
+				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VALIDATE_PRODUCT = YES;
 			};
