@@ -6,15 +6,6 @@
 //  Copyright © 2017 Parthenon Studios. All rights reserved.
 //
 
-// User Agent of Safari on iOS
-// Mozilla/5.0 (iPhone; CPU iPhone OS 10_0 like Mac OS X) AppleWebKit/602.1.38 (KHTML, like Gecko) Version/10.0 Mobile/14A300 Safari/602.1
-
-// User Agent of Safari on Mac
-// Mozilla/5.0 (Macintosh; Intel Mac OS X 10_12_6) AppleWebKit/603.3.8 (KHTML, like Gecko) Version/10.1.2 Safari/603.3.8
-
-// User Anget of Edge (General)
-// Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/52.0.2743.116 Safari/537.36 Edge/15.15063
-
 // Random word
 // http://setgetgo.com/randomword/get.php (DEPRECATED)
 // Using a local bank of words in file "words.txt" instead of URL
