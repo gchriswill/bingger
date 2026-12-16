@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.Cocoa.Storyboard.XIB" version="3.0" toolsVersion="14460.31" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES" initialViewController="B8D-0N-5wS">
+<document type="com.apple.InterfaceBuilder3.Cocoa.Storyboard.XIB" version="3.0" toolsVersion="25509" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES" initialViewController="B8D-0N-5wS">
     <dependencies>
         <deployment identifier="macosx"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="14460.31"/>
-        <plugIn identifier="com.apple.WebKit2IBPlugin" version="14460.31"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="25509"/>
+        <plugIn identifier="com.apple.WebKit2IBPlugin" version="25509"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
@@ -175,23 +175,21 @@
                 <customObject id="Voe-Tx-rLC" customClass="AppDelegate" customModule="Bingger_Desktop" customModuleProvider="target"/>
                 <customObject id="Ady-hI-5gd" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="76" y="-192"/>
+            <point key="canvasLocation" x="75" y="-259"/>
         </scene>
         <!--Window Controller-->
         <scene sceneID="R2V-B0-nI4">
             <objects>
                 <windowController id="B8D-0N-5wS" customClass="BinggerWindowController" customModule="Bingger_Desktop" customModuleProvider="target" sceneMemberID="viewController">
                     <window key="window" title="Window" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" releasedWhenClosed="NO" visibleAtLaunch="NO" animationBehavior="default" titlebarAppearsTransparent="YES" id="IQv-IB-iLA">
-                        <windowStyleMask key="styleMask" titled="YES" closable="YES" miniaturizable="YES" resizable="YES" texturedBackground="YES"/>
+                        <windowStyleMask key="styleMask" titled="YES" closable="YES" miniaturizable="YES" resizable="YES"/>
                         <rect key="contentRect" x="0.0" y="0.0" width="1280" height="768"/>
                         <rect key="screenRect" x="0.0" y="0.0" width="1680" height="1027"/>
                         <value key="minSize" type="size" width="512" height="512"/>
-                        <toolbar key="toolbar" implicitIdentifier="912B4647-10DD-4270-8C62-859327C447AD" autosavesConfiguration="NO" displayMode="iconOnly" sizeMode="regular" id="doB-4A-64U">
+                        <toolbar key="toolbar" implicitIdentifier="912B4647-10DD-4270-8C62-859327C447AD" autosavesConfiguration="NO" showsBaselineSeparator="NO" displayMode="iconOnly" sizeMode="regular" id="doB-4A-64U">
                             <allowedToolbarItems>
-                                <toolbarItem implicitItemIdentifier="3657054E-08C7-40B4-A47C-8BB9962AA593" label="" paletteLabel="Button view" id="kkK-x7-cEG">
+                                <toolbarItem implicitItemIdentifier="3657054E-08C7-40B4-A47C-8BB9962AA593" label="" paletteLabel="Button view" title="Run" sizingBehavior="auto" id="kkK-x7-cEG">
                                     <nil key="toolTip"/>
-                                    <size key="minSize" width="29" height="43"/>
-                                    <size key="maxSize" width="80" height="47"/>
                                     <button key="view" verticalHuggingPriority="750" id="a2D-TW-GnW">
                                         <rect key="frame" x="0.0" y="14" width="80" height="43"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
@@ -206,11 +204,9 @@
                                         </connections>
                                     </button>
                                 </toolbarItem>
-                                <toolbarItem implicitItemIdentifier="AFC88EED-F209-4540-A84E-16F9E6CB6870" label="" paletteLabel="Mode View" id="X5v-3L-inx">
+                                <toolbarItem implicitItemIdentifier="AFC88EED-F209-4540-A84E-16F9E6CB6870" label="" paletteLabel="Mode View" sizingBehavior="auto" id="X5v-3L-inx">
                                     <nil key="toolTip"/>
-                                    <size key="minSize" width="38" height="17"/>
-                                    <size key="maxSize" width="64" height="17"/>
-                                    <textField key="view" horizontalHuggingPriority="251" verticalHuggingPriority="750" id="gaF-R4-mag">
+                                    <textField key="view" focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" id="gaF-R4-mag">
                                         <rect key="frame" x="1" y="14" width="64" height="17"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                         <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="center" title="Mode" id="wAS-5W-PVv">
@@ -220,11 +216,9 @@
                                         </textFieldCell>
                                     </textField>
                                 </toolbarItem>
-                                <toolbarItem implicitItemIdentifier="BE5892FB-3A28-43F2-A805-5DEBECB5AE2B" label="" paletteLabel="Counter View" id="Xz1-ya-dsK">
+                                <toolbarItem implicitItemIdentifier="BE5892FB-3A28-43F2-A805-5DEBECB5AE2B" label="" paletteLabel="Counter View" sizingBehavior="auto" id="Xz1-ya-dsK">
                                     <nil key="toolTip"/>
-                                    <size key="minSize" width="38" height="17"/>
-                                    <size key="maxSize" width="64" height="17"/>
-                                    <textField key="view" horizontalHuggingPriority="251" verticalHuggingPriority="750" id="HJc-P0-7AU">
+                                    <textField key="view" focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" id="HJc-P0-7AU">
                                         <rect key="frame" x="7" y="14" width="64" height="17"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                         <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="center" title="Counter" id="bij-V5-4D2">
@@ -234,11 +228,9 @@
                                         </textFieldCell>
                                     </textField>
                                 </toolbarItem>
-                                <toolbarItem implicitItemIdentifier="CB439764-D601-4EF2-934D-103BE98B36BF" label="" paletteLabel="Interval View" id="tEA-JR-WlL">
+                                <toolbarItem implicitItemIdentifier="CB439764-D601-4EF2-934D-103BE98B36BF" label="" paletteLabel="Interval View" sizingBehavior="auto" id="tEA-JR-WlL">
                                     <nil key="toolTip"/>
-                                    <size key="minSize" width="38" height="17"/>
-                                    <size key="maxSize" width="96" height="17"/>
-                                    <textField key="view" horizontalHuggingPriority="251" verticalHuggingPriority="750" id="Lwr-Fo-t6N">
+                                    <textField key="view" focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" id="Lwr-Fo-t6N">
                                         <rect key="frame" x="0.0" y="14" width="96" height="17"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                         <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="center" title="Interval" id="xBF-R5-8L1">
@@ -248,10 +240,8 @@
                                         </textFieldCell>
                                     </textField>
                                 </toolbarItem>
-                                <toolbarItem implicitItemIdentifier="5DF57EF0-E7D7-4959-87AA-26752F7C2639" label="" paletteLabel="Progress View" tag="-1" id="zJS-Gk-bzt">
+                                <toolbarItem implicitItemIdentifier="5DF57EF0-E7D7-4959-87AA-26752F7C2639" label="" paletteLabel="Progress View" tag="-1" sizingBehavior="auto" id="zJS-Gk-bzt">
                                     <nil key="toolTip"/>
-                                    <size key="minSize" width="16" height="16"/>
-                                    <size key="maxSize" width="32" height="32"/>
                                     <progressIndicator key="view" wantsLayer="YES" horizontalHuggingPriority="750" verticalHuggingPriority="750" maxValue="100" displayedWhenStopped="NO" bezeled="NO" indeterminate="YES" controlSize="small" style="spinning" id="fdy-G5-ydT">
                                         <rect key="frame" x="33" y="14" width="16" height="16"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMinY="YES"/>
@@ -318,7 +308,7 @@
                 </viewController>
                 <customObject id="rPt-NT-nkU" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="75" y="1112"/>
+            <point key="canvasLocation" x="75" y="1284"/>
         </scene>
     </scenes>
 </document>

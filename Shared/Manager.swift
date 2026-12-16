@@ -13,11 +13,10 @@ public class Manager {
     public enum BinggerMode: String {
         case desktop = "Desktop"
         case mobile = "Mobile"
-        case edge = "Edge"
     }
     
     public var words: [String] = [String]()
-    public var searchCount: Int = 1
+    public var searchCount: Int = 3
     
     public var timerIndex: Int = 0
     public var updateTimer: Timer? = nil

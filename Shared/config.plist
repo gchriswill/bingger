@@ -5,20 +5,16 @@
 	<key>BinggerIntervals</key>
 	<dict>
 		<key>desktop</key>
-		<integer>30</integer>
+		<integer>100</integer>
 		<key>mobile</key>
-		<integer>20</integer>
-		<key>edge</key>
-		<integer>4</integer>
+		<integer>100</integer>
 	</dict>
 	<key>BinggerUserAgents</key>
 	<dict>
 		<key>desktop</key>
-		<string>Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_4) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.1 Safari/605.1.15</string>
+		<string>Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.3 Safari/605.1.15</string>
 		<key>mobile</key>
-		<string>Mozilla/5.0 (iPhone; CPU iPhone OS 13_1_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.1 Mobile/15E148 Safari/604.1</string>
-		<key>edge</key>
-		<string>Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.36 Edge/16.16299</string>
+		<string>Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Mobile/15E148 Safari/604.1</string>
 	</dict>
 </dict>
 </plist>

@@ -15,6 +15,7 @@ class BinggerWindowController: NSWindowController, NSWindowDelegate {
     @IBOutlet var counterItem: NSTextField!
     @IBOutlet var intervalItem: NSTextField!
     @IBOutlet var progressIdicatorItem: NSProgressIndicator!
+    
     var wordLines: [String] = [String]()
     
     override func windowDidLoad() {

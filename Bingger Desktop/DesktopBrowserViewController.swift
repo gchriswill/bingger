@@ -55,6 +55,7 @@ class DesktopBrowserViewController: NSViewController {
         
         reset()
         
+        browserView.isInspectable = true
         browserView.load(bingReq)
         
         self.binggerWindowController?.intervalItem.stringValue = "Interval: \(self.timerInterval)"
@@ -83,7 +84,6 @@ class DesktopBrowserViewController: NSViewController {
 extension DesktopBrowserViewController {
     
     func reset() -> Void {
-        
         timerIndex = 0
         timerInterval = 0.0
         mode = .desktop
@@ -101,8 +101,8 @@ extension DesktopBrowserViewController {
     func runCycle() -> Void {
         
         print("@gchriswill -> DesktopBrowserViewController: Running cycle with #\(timerIndex)")
-        let randomWord: String = BinggerRandomWords.wordsRandom(fromCollection: words, numberOfWords: 1)
-        let bingUrl: URL = URL(string: "http://www.bing.com/search?q=" + randomWord)!
+        let randomWord: String = BinggerRandomWords.wordsRandom(fromCollection: words, numberOfWords: 3)
+        let bingUrl: URL = URL(string: "http://www.bing.com/search?q=" + randomWord + "&form=APMCS1&PC=APMC")!
         let bingReq: URLRequest = URLRequest(url:bingUrl)
         browserView.load(bingReq)
         timerInterval = Double(randomWord.count)
@@ -112,51 +112,29 @@ extension DesktopBrowserViewController {
     func searcher(_ timer: Timer) -> Void {
         
         self.timerIndex += 1
-        switch (type: self.mode, actived: true) {
-        case (.desktop, self.timerIndex <= config.BinggerIntervals[mode.rawValue.lowercased()] ?? 0):
-            print("Begins desktop cycle #\(timerIndex)")
-            self.browserView.customUserAgent = self.config.BinggerUserAgents[mode.rawValue.lowercased()]
-            break
-        case (.desktop, self.timerIndex > config.BinggerIntervals[mode.rawValue.lowercased()] ?? 0):
-            print("Terminating Desktop cycle #\(timerIndex)")
-            print("Reseting for starting the mobile cycle")
-            self.mode = .mobile
-            self.timerIndex = 1
-            fallthrough
-        case (.mobile, self.timerIndex <= config.BinggerIntervals[mode.rawValue.lowercased()] ?? 0):
-            print("Begins mobile cycle #\(timerIndex)")
-            self.browserView.customUserAgent = config.BinggerUserAgents[mode.rawValue.lowercased()]
-            break
-        case (.mobile, self.timerIndex > config.BinggerIntervals[mode.rawValue.lowercased()] ?? 0):
-            print("Terminating mobile cycle #\(timerIndex)")
-            print("Reseting for starting the Edge cycle")
-            self.mode = .edge
-            self.timerIndex = 1
-            fallthrough
-        case (.edge, self.timerIndex <= config.BinggerIntervals[mode.rawValue.lowercased()] ?? 0):
-            print("Begins Edge cycle #\(timerIndex)")
-            self.browserView.customUserAgent = config.BinggerUserAgents[mode.rawValue.lowercased()]
-            break
-        default:
-            print("Terminating Edge cycle with #\(timerIndex)")
-            print("Reseting timer")
-            
-            reset()
-            
-            self.binggerWindowController?.startStopItem.setNextState()
-            
-            self.binggerWindowController?.modeItem.stringValue = "\(self.mode.rawValue)"
-            self.binggerWindowController?.counterItem.stringValue = "Cycle: \(self.timerIndex)"
-            self.binggerWindowController?.intervalItem.stringValue = "Interval: \(self.timerInterval)"
-            
-            let bingUrl: URL = URL(string: "http://www.bing.com/")!
-            let bingReq: URLRequest = URLRequest(url:bingUrl)
-            self.browserView.load(bingReq)
-            return
+        
+        switch (type: mode, actived: true) {
+            case (.desktop, self.timerIndex <= config.BinggerIntervals[mode.rawValue.lowercased()] ?? 0):
+                print("Begins desktop cycle #\(timerIndex)")
+                self.browserView.customUserAgent = self.config.BinggerUserAgents[mode.rawValue.lowercased()]
+                break
+            default:
+                print("Terminating Desktop cycle with last iteration #\(timerIndex)")
+                print("Reseting timer")
+                
+                reset()
+                
+                self.binggerWindowController?.startStopItem.setNextState()
+                self.binggerWindowController?.counterItem.stringValue = "Cycle: \(self.timerIndex)"
+                self.binggerWindowController?.intervalItem.stringValue = "Interval: \(self.timerInterval)"
+                
+                let bingUrl: URL = URL(string: "http://www.bing.com/")!
+                let bingReq: URLRequest = URLRequest(url:bingUrl)
+                self.browserView.load(bingReq)
+                return
         }
         
         print("Runs a new cycle...")
-        self.binggerWindowController?.modeItem.stringValue = "\(self.mode.rawValue)"
         self.binggerWindowController?.counterItem.stringValue = "Cycle: \(self.timerIndex)"
         self.runCycle()
     }
@@ -172,3 +150,4 @@ extension DesktopBrowserViewController: WKNavigationDelegate {
         self.binggerWindowController?.progressIdicatorItem.stopAnimation(nil)
     }
 }
+
