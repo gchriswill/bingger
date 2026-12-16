@@ -26,7 +26,8 @@ public class Manager {
     public var mode: BinggerMode = .desktop
     
     init() {
-        guard let configuration = Config.initConfig()  else {
+        
+        guard let configuration = Config.initConfig() else {
             fatalError("@gchriswill -> Ternimating due to nil configuration")
         }
         

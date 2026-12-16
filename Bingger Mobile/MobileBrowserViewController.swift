@@ -54,6 +54,7 @@ class MobileBrowserViewController: UIViewController {
         reset()
         
         self.navigationItem.setRightBarButtonItems([playButton], animated: false)
+        self.browserView.isInspectable = true
         self.browserView.load(URLRequest(url: URL(string:"https://www.bing.com/")!))
         self.navigationItem.prompt = "Mode: \(manager.mode.rawValue) with Cycle: \(manager.timerIndex) and Interval: \(manager.timerInterval)"
     }
@@ -94,7 +95,11 @@ extension MobileBrowserViewController {
     
     func reset() {
         
-        manager.reset()
+        manager.timerIndex = 0
+        manager.timerInterval = 0.0
+        manager.mode = .mobile
+        manager.updateTimer?.invalidate()
+        
         browserView.customUserAgent = manager.config.BinggerUserAgents[manager.mode.rawValue.lowercased()]
     }
     
@@ -109,7 +114,7 @@ extension MobileBrowserViewController {
         
         print("@gchriswill -> MobileBrowserViewController: Running cycle with #\(manager.timerIndex)")
         let randomWord: String = BinggerRandomWords.wordsRandom(fromCollection: manager.words, numberOfWords: manager.searchCount)
-        let bingUrl: URL = URL(string: "http://www.bing.com/search?q=" + randomWord)!
+        let bingUrl: URL = URL(string: "http://www.bing.com/search?q=" + randomWord + "&form=APIPH1&PC=APPL")!
         let bingReq: URLRequest = URLRequest(url:bingUrl)
         browserView.load(bingReq)
         manager.timerInterval = Double(randomWord.count)
@@ -128,6 +133,7 @@ extension MobileBrowserViewController {
 
             let alertAction = UIAlertAction(title: "\(i)", style: .default) { (action) in
                 if let indexTitle = action.title, let index = Int(indexTitle) {
+                    
                     self.manager.searchCount = index
                     
                     if let cIndex = self.searchWordCountButton.title?.firstIndex(of: ":"),
@@ -153,44 +159,26 @@ extension MobileBrowserViewController {
     func searcher(_ timer: Timer) {
         
         manager.timerIndex += 1
+        
         switch (type: manager.mode, actived:true) {
-        case (.desktop, manager.timerIndex <= manager.config.BinggerIntervals[manager.mode.rawValue.lowercased()] ?? 0):
-            print("Begins desktop cycle #\(manager.timerIndex)")
-            self.browserView.customUserAgent = manager.config.BinggerUserAgents[manager.mode.rawValue.lowercased()]
-            break
-        case (.desktop, manager.timerIndex > manager.config.BinggerIntervals[manager.mode.rawValue.lowercased()] ?? 0):
-            print("Terminating Desktop cycle #\(manager.timerIndex)")
-            print("Reseting for starting the mobile cycle")
-            manager.mode = .mobile
-            manager.timerIndex = 1
-            fallthrough
-        case (.mobile, manager.timerIndex <= manager.config.BinggerIntervals[manager.mode.rawValue.lowercased()] ?? 0):
-            print("Begins mobile cycle #\(manager.timerIndex)")
-            self.browserView.customUserAgent = manager.config.BinggerUserAgents[manager.mode.rawValue.lowercased()]
-            break
-        case (.mobile, manager.timerIndex > manager.config.BinggerIntervals[manager.mode.rawValue.lowercased()] ?? 0):
-            print("Terminating mobile cycle #\(manager.timerIndex)")
-            print("Reseting for starting the Edge cycle")
-            manager.mode = .edge
-            manager.timerIndex = 1
-            fallthrough
-        case (.edge, manager.timerIndex <= manager.config.BinggerIntervals[manager.mode.rawValue.lowercased()] ?? 0):
-            print("Begins Edge cycle #\(manager.timerIndex)")
-            self.browserView.customUserAgent = manager.config.BinggerUserAgents[manager.mode.rawValue.lowercased()]
-            break
-        default:
-            print("Terminating Edge cycle with #\(manager.timerIndex)")
-            print("Reseting timer")
             
-            reset()
-            
-            self.navigationItem.setRightBarButtonItems([playButton], animated: true)
-            self.navigationItem.prompt = "Mode: \(manager.mode.rawValue) with Cycle: \(manager.timerIndex) and Interval: \(manager.timerInterval)"
-            
-            let bingUrl: URL = URL(string: "http://www.bing.com/")!
-            let bingReq: URLRequest = URLRequest(url:bingUrl)
-            self.browserView.load(bingReq)
-            return
+            case (.mobile, manager.timerIndex <= manager.config.BinggerIntervals[manager.mode.rawValue.lowercased()] ?? 0):
+                print("Begins mobile cycle #\(manager.timerIndex)")
+                self.browserView.customUserAgent = manager.config.BinggerUserAgents[manager.mode.rawValue.lowercased()]
+                break
+            default:
+                print("Terminating mobile cycle with last iteration #\(manager.timerIndex)")
+                print("Reseting timer")
+                
+                reset()
+                
+                self.navigationItem.setRightBarButtonItems([playButton], animated: true)
+                self.navigationItem.prompt = "Mode: \(manager.mode.rawValue) with Cycle: \(manager.timerIndex) and Interval: \(manager.timerInterval)"
+                
+                let bingUrl: URL = URL(string: "http://www.bing.com/")!
+                let bingReq: URLRequest = URLRequest(url:bingUrl)
+                self.browserView.load(bingReq)
+                return
         }
         
         print("Runs a new cycle...")
